@@ -1,0 +1,108 @@
+body{
+display: flex;
+flex-direction: column;
+min-height: 100vh;
+/* background-color: rgb(5, 6, 60); */
+}
+.cardid{
+   border: 1px solid black
+}
+.container{
+    flex: 1;
+}
+b{
+   color: rgb(53, 53, 87); 
+}
+h2{
+    color: brown;
+}
+.navbar{
+height: 4rem;
+}
+.first-info{
+    padding-top: 15px;
+    width: 100%;
+}
+.navbar-brand{
+    
+    font-size: 2.5rem;
+   color: rgb(236, 50, 87);
+}
+.trd-info a{
+    text-decoration:none;
+color:black;
+width: 100%;
+}
+.trd-info a:hover{
+    text-decoration:underline;
+}
+.snd-info{
+padding-top: 7px;
+width: 100%;
+}
+.fa-brands{
+    font-size: large;
+}
+.fo-info {
+   background-color: rgb(245, 245, 245);
+   justify-content: center;
+text-align: center;
+padding-bottom: 15px;
+}
+
+.Terms{
+    padding-left: 5px;
+}
+.Sitemap{
+    padding-left: 5px;
+}
+.Company{
+    padding-left: 5px;
+}
+/* .card{
+    width: 20rem;
+    border: none;
+    margin-bottom: 2rem;
+    display:flex;
+    border-radius: 20px;
+    
+} */
+.card-img-top{
+    border-radius: 20px;
+    width: 18rem;
+}
+.anker-text{
+    text-decoration: none;
+}
+.card-img-overlay:hover{
+   opacity: 0.3;
+   background-color: white;
+   border-radius: 20px;
+}
+.show-img{
+    height: 400px;
+    width: 855px;
+}
+.btn-col{
+    display: flex;
+}
+.secbtn-col{
+    margin-left: 20px;
+}
+.btn{
+    margin-left: 10px;
+}
+.review{
+    background-color: rgb(237, 235, 235);
+    /* margin-bottom: 5px; */
+    padding-bottom: 15px;
+}
+/* .star{
+    width: 20%;
+} */
+
+/* MAP */
+#map { 
+    border-radius: 20px;
+    height:400px ;
+width: 824px; }

@@ -1,0 +1,161 @@
+<% layout("../layouts/boilarplates.ejs") %>
+<style>
+
+.switch{
+padding-top:10px;
+padding-left: 10px;
+padding-right:10px;
+margin-left: 250px;
+border:1px solid rgb(184, 181, 181);
+border-radius: 50px;
+/* color: rgb(221, 218, 218); */
+color:black ;
+/* background-color: rgb(221, 218, 218); */
+}
+/* .switch:hover{
+  background-color: rgb(221, 218, 218);
+  color: black;
+} */
+  .heading{
+    display: flex;
+    margin-top: 15px;
+  }
+  .Bodycolour{
+ display: flex;
+flex-direction: column;
+min-height: 100vh;
+/* background-color:#2D283E; */
+background-color:rgb(55, 44, 46);
+} 
+/* rgb(17, 17, 17) */
+.sharch{
+ margin-left: 190px; 
+}
+
+.card{
+  width: 20rem;
+    border: none;
+    margin-bottom: 2rem;
+    display:flex;
+    border-radius: 20px;
+    
+    /* background-color: white; */
+    background-color: rgb(86, 55, 39);
+}
+/* rgb(41, 28, 54) */
+.input{
+  height: 50px;
+  width: 300px;
+  border-radius: 50px;
+}
+.enter{
+  border-radius: 50px;
+}
+</style>
+<br>
+    <ul>
+       
+        <body class="Bodycolour">
+   <%if(newmsg && newmsg.length){%>
+                <div class="alert alert-warning alert-dismissible fade show col-6 offset-3" role="alert">
+  <p><%=newmsg%></p>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        <%}%>   
+
+<%if(delmsg && delmsg.length){%>
+<div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role="alert">
+  <p><%=delmsg%></p>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+  <%}%>     
+  <div class="heading"><h2>Your Distination</h2>
+
+<form class="d-flex sharch" role="search">
+      <input class="form-control me-2 input" type="search" placeholder="Search destinations" aria-label="Search"/>
+      <button class="btn btn-warning enter" type="submit">Search</button>
+    </form>
+
+    <div class="switch">
+  <div class="form-check form-switch">
+  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+  <label class="form-check-label" for="switchCheckDefault">Change the mode</label>
+</div>
+</div>
+</div>  
+            
+            <br><br><br><br><br>
+            <div class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1  ">
+            
+<% for(let list of lists){ %>
+ <a href="/listing/<%=list._id%>" class="anker-text">
+  <div class="card" style="width: 18rem;">
+  <img src="<%=list.image%>" class="card-img-top" style="height: 15rem;" alt="image">
+
+  <div class="card-img-overlay"></div>
+
+  <div class="card-body">
+  <p class="card-text"><%=list.title%>
+    <br>
+   <p>&#8377;<%=list.price%>/night</p> </p>
+  </div>
+</div>
+</a>
+<%  }%>
+</div>
+        
+    </ul>
+    <form method="get" action="/listing/new">
+         <button type="submit" class="btn btn-outline-primary">add New place</button>
+    </form>
+    
+</body>
+
+<script>
+  let modeswitch=document.getElementById("switchCheckDefault");
+  modeswitch.addEventListener("click",()=>{
+   let display=document.getElementsByClassName("Bodycolour")
+   let cardcolors=document.getElementsByClassName("card")
+  let switchs=document.getElementsByClassName("switch")
+  // let cardfonts=document.getElementsByClassName("card-body")
+
+   for(let mode of display){
+   if(mode.style.backgroundColor!="rgb(55, 44, 46)"){
+mode.style.backgroundColor="rgb(55, 44, 46)"
+   }else{
+    mode.style.backgroundColor="white"
+   }
+  }
+
+for(let switch1 of switchs){
+   if(switch1.style.color!="rgb(255, 193, 7)"){
+switch1.style.color="rgb(255, 193, 7)"
+   }else{
+    switch1.style.color="black"
+   }
+  }
+
+for(let cardcolor of cardcolors){
+    
+   if(cardcolor.style.backgroundColor!="rgb(86, 55, 39)"){
+cardcolor.style.backgroundColor="rgb(86, 55, 39)"
+cardcolor.style.color="  rgb(222, 158, 72)"
+   }else{
+   cardcolor.style.backgroundColor="white"
+   cardcolor.style.color="black"
+   }
+  }
+// rgb(21, 21, 21)
+//OR this becouse (getElementsByClassName()=>returns a full HTML collections NOT ONE HTML element)
+
+//   if(display[0].style.backgroundColor!="rgb(201, 221, 136)"){
+// display[0].style.backgroundColor="rgb(201, 221, 136)"
+//    }else{
+//    display[0].style.backgroundColor="white"
+
+
+   })
+</script>
+
+
+

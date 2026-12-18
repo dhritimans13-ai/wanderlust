@@ -1,0 +1,62 @@
+
+<% layout("../layouts/boilarplates.ejs") -%>
+<body>
+    <div class="col-8 offset-2">
+    <br>
+    <h1>hello!add new</h1>
+    <br>
+<form method="post" action="/listing" novalidate class="needs-validation" >
+    
+<div class="mb-3">
+    <label for="title" class="form-label">Title</label>
+<input type="text" name="listings[title]" placeholder="Enter title" class="form-control"  required >
+<div class="invalid-feedback" >Enter a right title</div>
+<div class="valid-feedback" >Done</div>
+</div>
+
+<div class="mb-3">
+<label for="description" class="form-label">Description</label>
+<textarea name="listings[description]" id="" cols="40" rows="7" placeholder="Enter description" class="form-control"  required ></textarea>
+<div class="invalid-feedback" >Enter a right discription</div>
+<div class="valid-feedback" >Done</div>
+</div>
+
+<div class="row">
+<div class="mb-3 col-md-6">
+<label for="price" class="form-label">Price</label>
+<input  name="listings[price]" placeholder="Enter price" class="form-control"  required id="">
+<div class="invalid-feedback" >Enter a valid price</div>
+<div class="valid-feedback" >Done</div>
+</div>
+
+<div class="mb-3 col-md-6">
+<label for="country" class="form-label">Country</label>
+<input type="text" name="listings[country]" placeholder="Enter country" class="form-control"  required id="">
+<div class="invalid-feedback" >Enter your country name</div>
+<div class="valid-feedback" >Done</div>
+</div>
+
+</div>
+
+<div class="mb-3">
+<label for="image" class="form-label">Image link</label>
+<input type="text" name="listings[image]" placeholder="Enter image URL/Link" class="form-control"  id="">
+
+</div>
+
+<div class="mb-3"> 
+<label for="location" class="form-label">Location</label>
+<input type="text" name="listings[location]" placeholder="Emter location" class="form-control"  required id="">
+<div class="invalid-feedback" >Enter a valid location</div>
+<div class="valid-feedback" >Done</div>
+</div>
+
+
+
+
+
+   
+        <button type="submit" class="btn btn-outline-success">Submit</button>
+    </div>
+</form>
+</body>
