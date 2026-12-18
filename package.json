@@ -1,4 +1,7 @@
 {
+  "engines":{
+    "node":"v26.8.1"
+  },
   "name": "majorproject",
   "version": "1.0.0",
   "description": "",
